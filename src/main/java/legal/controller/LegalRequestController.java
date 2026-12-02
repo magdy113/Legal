@@ -1,8 +1,10 @@
 package legal.controller;
 
 import jakarta.validation.Valid;
+import legal.dto.AssignLawyerRequest;
+import legal.dto.ChangeStatusRequest;
 import legal.dto.CreateLegalRequest;
-import legal.model.LegalRequest;
+import legal.dto.LegalRequestResponse;
 import legal.service.LegalRequestService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -21,17 +23,27 @@ public class LegalRequestController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LegalRequest create(@Valid @RequestBody CreateLegalRequest dto) {
+    public LegalRequestResponse create(@Valid @RequestBody CreateLegalRequest dto) {
         return service.create(dto);
     }
 
     @GetMapping
-    public List<LegalRequest> list() {
+    public List<LegalRequestResponse> list() {
         return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public LegalRequest get(@PathVariable Long id) {
+    public LegalRequestResponse get(@PathVariable Long id) {
         return service.findById(id);
+    }
+
+    @PutMapping("/{id}/assign")
+    public LegalRequestResponse assign(@PathVariable Long id, @Valid @RequestBody AssignLawyerRequest dto) {
+        return service.assign(id, dto.lawyerId());
+    }
+
+    @PutMapping("/{id}/status")
+    public LegalRequestResponse changeStatus(@PathVariable Long id, @Valid @RequestBody ChangeStatusRequest dto) {
+        return service.changeStatus(id, dto.status());
     }
 }

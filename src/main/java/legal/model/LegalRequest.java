@@ -21,6 +21,14 @@ public class LegalRequest {
     @Column(nullable = false, length = 20)
     private RequestStatus status = RequestStatus.SUBMITTED;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "requester_id", nullable = false)
+    private AppUser requester;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_lawyer_id")
+    private AppUser assignedLawyer;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -36,5 +44,9 @@ public class LegalRequest {
     public void setDescription(String description) { this.description = description; }
     public RequestStatus getStatus() { return status; }
     public void setStatus(RequestStatus status) { this.status = status; }
+    public AppUser getRequester() { return requester; }
+    public void setRequester(AppUser requester) { this.requester = requester; }
+    public AppUser getAssignedLawyer() { return assignedLawyer; }
+    public void setAssignedLawyer(AppUser assignedLawyer) { this.assignedLawyer = assignedLawyer; }
     public Instant getCreatedAt() { return createdAt; }
 }
